@@ -7,13 +7,13 @@ Diese Seite bringt dich vom frischen Clone zur hochladbaren ZIP.
 - **Node ≥ 20** (das Repo pinnt **22** über `.nvmrc`; führ `nvm use` aus).
 - Das **`zip`**-CLI (auf macOS/Linux vorinstalliert; unter Windows `7z` oder
   PowerShell `Compress-Archive` nutzen und `scripts/build-zip.mjs` anpassen).
-- Zugang zu einem **omadia-Host** mit Admin-UI, um das Gebaute zu installieren.
+- Zugang zu einem **idaria-Host** mit Admin-UI, um das Gebaute zu installieren.
 
 ## Installation
 
 ```bash
-git clone https://github.com/byte5ai/omadia-plugin-starter.git
-cd omadia-plugin-starter
+git clone https://github.com/byte5ai/idaria-plugin-starter.git
+cd idaria-plugin-starter
 nvm use
 npm install
 ```
@@ -30,10 +30,10 @@ Ein Plugin ist ein Ordner, der zu einer ZIP baut, die enthält:
 - `manifest.yaml` — wer du bist, was du brauchst, was du bereitstellst.
 - optional `assets/` (und `skills/` beim Kind `skill`).
 
-Beim Hochladen und Installieren der ZIP macht der omadia-Host Folgendes:
+Beim Hochladen und Installieren der ZIP macht der idaria-Host Folgendes:
 
 1. liest `manifest.yaml` und validiert es,
-2. prüft `compat.core` gegen seine eigene `@omadia/plugin-api`-Version und
+2. prüft `compat.core` gegen seine eigene `@idaria/plugin-api`-Version und
    lehnt das Paket ab, wenn der Bereich sie nicht einschließt (siehe unten),
 3. merkt sich die deklarierten Permissions und fragt den Operator nach den
    Freigaben, die Zustimmung brauchen (öffentliche Pfade, SQL, …),
@@ -61,7 +61,7 @@ Du greifst nie zu Globals wie `process.env` oder rohem `fetch` (der Kernel sandb
 Optionale Accessoren (`ctx.http`, `ctx.llm`, …) sind
 `undefined`, solange das Manifest die zugehörige Permission nicht deklariert.
 Prüfe sie mit `if (ctx.http)`. Die vollständige Oberfläche steht in
-[`types/omadia-plugin-api.d.ts`](../../types/omadia-plugin-api.d.ts).
+[`types/idaria-plugin-api.d.ts`](../../types/idaria-plugin-api.d.ts).
 
 ## Welche Art Plugin du baust
 
@@ -72,15 +72,15 @@ ausgemustert: Ein Plugin hat weder Persona noch eigene Modell-Schleife, es
 liefert Tools, und der Agent spricht. Siehe
 [02](./02-capability-plugin-bauen.md#was-ein-plugin-ist-und-was-nicht).
 
-## Gegen welche omadia-Version du baust
+## Gegen welche idaria-Version du baust
 
-`@omadia/plugin-api` ist der Vertrag zwischen deinem Plugin und dem Host. Er
+`@idaria/plugin-api` ist der Vertrag zwischen deinem Plugin und dem Host. Er
 ist nach SemVer versioniert und wächst innerhalb von 1.x nur. Die Datei
-[`types/omadia-plugin-api.d.ts`](../../types/omadia-plugin-api.d.ts) in diesem
+[`types/idaria-plugin-api.d.ts`](../../types/idaria-plugin-api.d.ts) in diesem
 Repo bildet **plugin-api 1.53.0** ab (die Version steht im Dateikopf). Jede
 Ergänzung ist im
-[`middleware/packages/plugin-api/CHANGELOG.md`](https://github.com/byte5ai/omadia/blob/main/middleware/packages/plugin-api/CHANGELOG.md)
-des omadia-Repos beschrieben.
+[`middleware/packages/plugin-api/CHANGELOG.md`](https://github.com/byte5ai/idaria/blob/main/middleware/packages/plugin-api/CHANGELOG.md)
+des idaria-Repos beschrieben.
 
 Zur Laufzeit linkt dein Plugin gegen die plugin-api **des Hosts**, und die
 kann älter sein als die, gegen die du kompiliert hast. Welche Versionen du

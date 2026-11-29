@@ -1,14 +1,14 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
 import express from 'express';
-import type { PluginContext } from '@omadia/plugin-api';
+import type { PluginContext } from '@idaria/plugin-api';
 import {
   NO_REPLY_SENTINEL,
   isNoReply,
   type ChannelHandle,
   type CoreApi,
   type IncomingTurn,
-} from '@omadia/channel-sdk';
+} from '@idaria/channel-sdk';
 
 import { createAdminRouter } from './adminRouter.js';
 
@@ -16,7 +16,7 @@ import { createAdminRouter } from './adminRouter.js';
 export const CHANNEL_ID = '@acme/channel-webhook' as const;
 
 /**
- * The inbound webhook. It must be reachable WITHOUT an omadia session (the
+ * The inbound webhook. It must be reachable WITHOUT an idaria session (the
  * sender is an external system), so it is registered with `auth: 'custom'` and
  * this exact prefix is declared in manifest `permissions.public_paths`. The
  * operator has to grant it after install; until then it is not served.
@@ -169,7 +169,7 @@ export async function activate(ctx: PluginContext, core: CoreApi): Promise<Chann
     body: 'raw',
   });
 
-  // ── Admin UI: status iframe surfaced by the Omadia web UI. ──────────────
+  // ── Admin UI: status iframe surfaced by the idaria web UI. ──────────────
   const disposeAdmin = ctx.routes.register(
     ADMIN_PREFIX,
     createAdminRouter({

@@ -27,14 +27,14 @@ identity:
   categories: ["examples"]     # optional store facets
 
 compat:
-  core: ">=1.78.0 <2.0"        # range of the HOST's @omadia/plugin-api version;
+  core: ">=1.78.0 <2.0"        # range of the HOST's @idaria/plugin-api version;
                                # checked at upload and install (default ">=1.0 <2.0").
                                # The new kinds and agent_templates need >=1.78.0
   node: ">=20"                 # optional
 
 depends_on: []                 # plugin ids that must be installed first; their
                                # secrets/config are readable through yours
-                               # (e.g. "@omadia/memory" if you use ctx.memory)
+                               # (e.g. "@idaria/memory" if you use ctx.memory)
 
 provides: []                   # capabilities you offer: "name@<major>"
 requires: []                   # capabilities that MUST be provided ("name@^<major>");
@@ -79,7 +79,7 @@ permissions:                   # least-privilege; omitted = denied
     trees: []                            # own top-level /memories trees for memoryStore@1,
                                          # e.g. ["pairings"]; the first plugin to use a
                                          # tree owns it. core and _* are read-only, private
-                                         # trees unreachable (omadia ADR-0256)
+                                         # trees unreachable (idaria ADR-0256)
   graph:
     reads:  []                           # node labels, e.g. "Turn", "Person"
     writes: []
@@ -94,7 +94,7 @@ permissions:                   # least-privilege; omitted = denied
                                          # → ctx.net (SMTP, IMAP, …)
     web_scanner: false                   # true → ctx web-scanner surface
     audit_mode: "single-host"            # single-host | allowlist | public-web
-  public_paths: []                       # prefixes served WITHOUT an omadia session
+  public_paths: []                       # prefixes served WITHOUT an idaria session
                                          # (auth 'public' | 'custom' | 'teams-sso');
                                          # operator must grant each one
   sql:                                   # plugin-owned Postgres tables → ctx.sql,
@@ -182,7 +182,7 @@ channel:
 | `channel` | A surface that routes user messages in and replies out. |
 | `model` | A model, embeddings or transcription provider; only the kernel's model gateway calls it. |
 | `archetype` | A kind of agent, selectable in the Agent Builder. |
-| `system-module` | Infrastructure of omadia itself. |
+| `system-module` | Infrastructure of idaria itself. |
 | `agent-template` | Only agent templates, no tools. |
 
 `agent` and `extension` are retired. A former `extension` is a `system-module`
@@ -207,12 +207,12 @@ channel:
 Everything below is **optional** and defaults to the safe/off value — declare a
 field only when you use the capability it gates.
 
-- **`compat.core`** — a semver range over the **host's** `@omadia/plugin-api`
+- **`compat.core`** — a semver range over the **host's** `@idaria/plugin-api`
   version, because that is what your plugin links against at runtime. The host
   refuses a ZIP whose range excludes it at upload (`package.incompatible_core`)
   and at install (`install.incompatible_core`); an invalid range is refused
   too. Put the lower bound at the plugin-api version that added the newest
-  thing you use (each addition is listed in the omadia repo's
+  thing you use (each addition is listed in the idaria repo's
   `middleware/packages/plugin-api/CHANGELOG.md`) and keep `<2.0`. Default
   `">=1.0 <2.0"`.
 - **`depends_on`** — concrete plugin ids. Installing is refused until they are
@@ -227,7 +227,7 @@ field only when you use the capability it gates.
   `ctx.services.getOptional(name)`. `ctx.services.get`/`getOptional` throw
   `ServiceNotDeclaredError` for a name declared nowhere.
 - **`permissions.public_paths`** — URL prefixes the plugin asks to serve
-  without an omadia session, for `ctx.routes.register(prefix, router, { auth:
+  without an idaria session, for `ctx.routes.register(prefix, router, { auth:
   'public' | 'custom' | 'teams-sso' })` and for `body: 'raw'`. The registered
   prefix must lie **beneath** an entry, or `register()` throws. Each entry is
   a plain path of at least two segments (no wildcards, no percent-encoding, at
@@ -243,11 +243,11 @@ field only when you use the capability it gates.
   If the plugin also resolves the shared `graphPool`, each statement may
   name only its own tables: a statement naming a kernel table, a `$$` body,
   `DO`, `CREATE FUNCTION` or a SQL-text function is refused with
-  `SqlTableRefusedError` (omadia ADR-0255).
+  `SqlTableRefusedError` (idaria ADR-0255).
 - **`permissions.memory.trees`** — top-level `/memories` trees the plugin's
   `memoryStore@1` may read and change. The first plugin to use a tree owns
   it; another plugin gets `MemoryPathError`. Every plugin reads `core` and
-  the `_*` trees and changes neither (omadia ADR-0256).
+  the `_*` trees and changes neither (idaria ADR-0256).
 - **`jobs`** — scheduled background work (`{ name, schedule, timeout_ms,
   overlap }`; `schedule` is a cron string, `{ cron }` or `{ interval_ms }`;
   `overlap: skip | queue`). Needs the host scheduler; the same check guards
@@ -313,8 +313,8 @@ field only when you use the capability it gates.
 ### `setup.guide` — third-party setup instructions
 
 `setup.guide` is an **optional** localized markdown guide that renders
-automatically on your plugin's Hub page and in the omadia store, next to the
-install form. Use it to explain what the operator must do **outside** omadia —
+automatically on your plugin's Hub page and in the idaria store, next to the
+install form. Use it to explain what the operator must do **outside** idaria —
 create a Discord bot, register an Azure AD app, get an API key. It is keyed by
 locale (`en`, `de`, …); ship at least `en`. Markdown supports headings, ordered
 lists, links and code. It is display-only (never executed) and is copied
@@ -339,14 +339,14 @@ Rules:
 
 ## Uploading
 
-In the omadia admin UI, go to *Store*, open the local tab and drop the ZIP
+In the idaria admin UI, go to *Store*, open the local tab and drop the ZIP
 into the upload area. The host validates the manifest, checks `compat.core`
 against its plugin-api version, checks for missing host peers, and registers
 the plugin; *Install* then renders the setup form and asks for the grants your
 manifest requests (public paths, SQL, …).
 
-**The omadia Hub** at [hub.omadia.ai](https://hub.omadia.ai) is the public
-registry. Every omadia host lists it under *Store → Hub* and installs from it
+**The idaria Hub** at [hub.idaria.ai](https://hub.idaria.ai) is the public
+registry. Every idaria host lists it under *Store → Hub* and installs from it
 after checking the ZIP's `sha256`. Publishing (`POST /api/publish`) needs the
 Hub's publish token, which the Hub operator holds; without it, hand the ZIP
 over directly. The ZIP you build here is exactly the artefact the Hub accepts.

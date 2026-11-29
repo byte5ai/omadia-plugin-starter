@@ -1,5 +1,5 @@
 import express, { type Router } from 'express';
-import type { TeamsSsoUser } from '@omadia/plugin-api';
+import type { TeamsSsoUser } from '@idaria/plugin-api';
 
 export interface GreetingsStats {
   served: number;
@@ -18,7 +18,7 @@ export function escapeHtml(value: string): string {
 
 /**
  * The page that shows plugin data. The SAME router is mounted twice by
- * plugin.ts: behind the omadia session for browsers, and behind the kernel's
+ * plugin.ts: behind the idaria session for browsers, and behind the kernel's
  * Teams SSO check for Teams tabs. On the Teams mount the kernel has put the
  * verified user on `req.teamsSsoUser`.
  */

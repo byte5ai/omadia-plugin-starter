@@ -67,7 +67,7 @@ function renderPackageSection(pkg) {
 function renderBody(report, runUrl) {
   const sections = Object.values(report.packages).map(renderPackageSection).join('\n\n');
   return [
-    `Automated check (#468): \`types/omadia-*.d.ts\` no longer matches \`byte5ai/omadia\` @ \`${report.omadiaRef}\`.`,
+    `Automated check (#468): \`types/idaria-*.d.ts\` no longer matches \`byte5ai/idaria\` @ \`${report.idariaRef}\`.`,
     '',
     'This is expected drift, not a broken build — the two packages are never published to npm, so these stubs are the only thing plugin authors compile against, and they only move when someone reads the real source. Reconcile at your convenience; this issue tracks that it is still open.',
     '',
@@ -100,7 +100,7 @@ function ensureLabelExists(repo) {
     '--color',
     'D4C5F9',
     '--description',
-    'Ambient SDK stubs (types/omadia-*.d.ts) are out of sync with byte5ai/omadia (#468).',
+    'Ambient SDK stubs (types/idaria-*.d.ts) are out of sync with byte5ai/idaria (#468).',
   ]);
 }
 
@@ -136,7 +136,7 @@ function main() {
     return;
   }
 
-  const title = `SDK drift: types/omadia-*.d.ts out of sync with byte5ai/omadia @ ${report.omadiaRef}`;
+  const title = `SDK drift: types/idaria-*.d.ts out of sync with byte5ai/idaria @ ${report.idariaRef}`;
   gh(['issue', 'create', '--repo', args.repo, '--title', title, '--body', body, '--label', LABEL]);
   console.log('report-sdk-drift: opened a new issue.');
 }

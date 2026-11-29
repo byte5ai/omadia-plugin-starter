@@ -3,8 +3,8 @@ import express, { type Router } from 'express';
 import { escapeHtml } from './greetingsPage.js';
 
 /**
- * Teams tabs (byte5ai/omadia#1620). A Teams tab loads its URL as a plain GET
- * with no omadia session and no bearer token, so it gets two mounts under ONE
+ * Teams tabs (byte5ai/idaria#1620). A Teams tab loads its URL as a plain GET
+ * with no idaria session and no bearer token, so it gets two mounts under ONE
  * declared and operator-granted `permissions.public_paths` entry:
  *
  *   <mountPath><path>         data-free shell,  auth: 'public'
@@ -40,7 +40,7 @@ export interface TeamsTabOptions {
 function shellScript(dataUrl: string): string {
   return `
 (function () {
-  var status = document.getElementById('omadia-status');
+  var status = document.getElementById('idaria-status');
   var show = function (message) { if (status) status.textContent = message; };
   var sdk = new Promise(function (resolve, reject) {
     var s = document.createElement('script');
@@ -86,7 +86,7 @@ function shellHtml(title: string, dataUrl: string): string {
 <html lang="en">
   <head><meta charset="utf-8" /><title>${escapeHtml(title)}</title></head>
   <body>
-    <p id="omadia-status">Loading…</p>
+    <p id="idaria-status">Loading…</p>
     <script>${script}</script>
   </body>
 </html>`;

@@ -7,13 +7,13 @@ This page gets you from a fresh clone to an uploadable ZIP.
 - **Node ≥ 20** (the repo pins **22** via `.nvmrc`; run `nvm use`).
 - The **`zip`** CLI (preinstalled on macOS/Linux; on Windows use `7z` or
   PowerShell `Compress-Archive` and adjust `scripts/build-zip.mjs`).
-- Access to an **omadia host** with the admin UI, to install what you build.
+- Access to an **idaria host** with the admin UI, to install what you build.
 
 ## Install
 
 ```bash
-git clone https://github.com/byte5ai/omadia-plugin-starter.git
-cd omadia-plugin-starter
+git clone https://github.com/byte5ai/idaria-plugin-starter.git
+cd idaria-plugin-starter
 nvm use
 npm install
 ```
@@ -30,10 +30,10 @@ A plugin is a folder that builds into a ZIP containing:
 - `manifest.yaml` — who you are, what you need, what you expose.
 - optional `assets/` (and `skills/` for kind `skill`).
 
-When you upload and install the ZIP, the omadia host:
+When you upload and install the ZIP, the idaria host:
 
 1. reads `manifest.yaml` and validates it,
-2. checks `compat.core` against its own `@omadia/plugin-api` version and
+2. checks `compat.core` against its own `@idaria/plugin-api` version and
    refuses the package if the range excludes it (see below),
 3. records the permissions you declared and asks the operator to grant the
    ones that need consent (public paths, SQL, …),
@@ -61,7 +61,7 @@ You never reach for globals like `process.env` or raw `fetch` (the kernel sandbo
 Optional accessors (`ctx.http`, `ctx.llm`, …) are `undefined`
 unless the manifest declares the permission that gates them. Guard with
 `if (ctx.http)`. The full surface is in
-[`types/omadia-plugin-api.d.ts`](../../types/omadia-plugin-api.d.ts).
+[`types/idaria-plugin-api.d.ts`](../../types/idaria-plugin-api.d.ts).
 
 ## What kind of plugin you build
 
@@ -71,15 +71,15 @@ A plugin is only the delivery form; `identity.kind` says what it delivers:
 retired: a plugin has no persona and no model loop of its own, it delivers
 tools and the agent speaks. See [02](./02-build-a-capability-plugin.md#what-a-plugin-is-and-what-it-is-not).
 
-## Which omadia version you build against
+## Which idaria version you build against
 
-`@omadia/plugin-api` is the contract between your plugin and the host. It
+`@idaria/plugin-api` is the contract between your plugin and the host. It
 is versioned with SemVer and only grows within 1.x. This repo's
-[`types/omadia-plugin-api.d.ts`](../../types/omadia-plugin-api.d.ts) mirrors
+[`types/idaria-plugin-api.d.ts`](../../types/idaria-plugin-api.d.ts) mirrors
 **plugin-api 1.53.0** (the version is in the file header). The changelog of
 every addition is
-[`middleware/packages/plugin-api/CHANGELOG.md`](https://github.com/byte5ai/omadia/blob/main/middleware/packages/plugin-api/CHANGELOG.md)
-in the omadia repo.
+[`middleware/packages/plugin-api/CHANGELOG.md`](https://github.com/byte5ai/idaria/blob/main/middleware/packages/plugin-api/CHANGELOG.md)
+in the idaria repo.
 
 At runtime your plugin links against the **host's** plugin-api, which may be
 older than the one you compiled against. Say which versions you support in

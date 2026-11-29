@@ -1,9 +1,9 @@
 /**
  * sdk-drift.mjs — core extraction + diff logic for the #468 SDK-drift check.
  *
- * `types/omadia-plugin-api.d.ts` and `types/omadia-channel-sdk.d.ts` are
- * hand-maintained ambient stand-ins for `@omadia/plugin-api` and
- * `@omadia/channel-sdk` — packages the Omadia host injects at runtime and
+ * `types/idaria-plugin-api.d.ts` and `types/idaria-channel-sdk.d.ts` are
+ * hand-maintained ambient stand-ins for `@idaria/plugin-api` and
+ * `@idaria/channel-sdk` — packages the idaria host injects at runtime and
  * never publishes to npm (see the header comment in either stub). The only
  * sync mechanism today is a human occasionally reading the real source.
  *
@@ -85,7 +85,7 @@ function collectExports(checker, printer, moduleSymbol) {
 
 /**
  * Extracts the export surface of an AMBIENT module declaration, i.e. one of
- * this repo's `types/omadia-*.d.ts` stubs (`declare module '<name>' { ... }`).
+ * this repo's `types/idaria-*.d.ts` stubs (`declare module '<name>' { ... }`).
  */
 export function extractAmbientModuleExports(filePath, moduleName, options = BASE_OPTIONS) {
   const program = ts.createProgram([filePath], options);
@@ -105,7 +105,7 @@ export function extractAmbientModuleExports(filePath, moduleName, options = BASE
 
 /**
  * Extracts the export surface of a REAL compiled entry point, i.e. a built
- * `dist/index.d.ts` for `@omadia/plugin-api` / `@omadia/channel-sdk`. Every
+ * `dist/index.d.ts` for `@idaria/plugin-api` / `@idaria/channel-sdk`. Every
  * sibling `dist/*.d.ts` the entry re-exports from must already exist next to
  * it (a normal `tsc` build produces exactly that).
  */
@@ -163,8 +163,8 @@ export function hasDrift(diff) {
 // Missing-scope: the stub IS the curation (#468 follow-up)
 // ---------------------------------------------------------------------------
 //
-// The first real run against byte5ai/omadia found 324 "missing" exports in
-// @omadia/plugin-api alone — because that package exports entire internal
+// The first real run against byte5ai/idaria found 324 "missing" exports in
+// @idaria/plugin-api alone — because that package exports entire internal
 // domains (knowledge graph, nudges, bulk promotion, ...) alongside the actual
 // plugin-authoring contract. The stub was hand-written to cover what a plugin
 // AUTHOR compiles against, so "real has it, stub does not" is, for most of

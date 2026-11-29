@@ -1,14 +1,14 @@
 {
-  "name": "omadia-plugin-starter",
+  "name": "idaria-plugin-starter",
   "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Starter template for building Omadia plugins and channels, with a one-command ZIP build for upload.",
+  "description": "Starter template for building idaria plugins and channels, with a one-command ZIP build for upload.",
   "license": "MIT",
-  "homepage": "https://github.com/byte5ai/omadia-plugin-starter",
+  "homepage": "https://github.com/byte5ai/idaria-plugin-starter",
   "repository": {
     "type": "git",
-    "url": "https://github.com/byte5ai/omadia-plugin-starter.git"
+    "url": "https://github.com/byte5ai/idaria-plugin-starter.git"
   },
   "workspaces": [
     "examples/*"

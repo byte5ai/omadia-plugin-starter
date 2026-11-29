@@ -11,8 +11,8 @@ worked example is [`examples/channel`](../../examples/channel) —
 Channels take a **second argument**, `core`:
 
 ```ts
-import type { PluginContext } from '@omadia/plugin-api';
-import type { ChannelHandle, CoreApi, IncomingTurn } from '@omadia/channel-sdk';
+import type { PluginContext } from '@idaria/plugin-api';
+import type { ChannelHandle, CoreApi, IncomingTurn } from '@idaria/channel-sdk';
 
 export async function activate(ctx: PluginContext, core: CoreApi): Promise<ChannelHandle> {
   // …open transport, mount routes…
@@ -44,7 +44,7 @@ import {
   type ChannelHandle,
   type CoreApi,
   type IncomingTurn,
-} from '@omadia/channel-sdk';
+} from '@idaria/channel-sdk';
 
 const turn: IncomingTurn = {
   channelId: ctx.agentId,
@@ -106,7 +106,7 @@ multi-tenant** channel — where the operator binds several Agents to distinct
 Agent **per turn**:
 
 ```ts
-import { resolveChatAgentForChannel } from '@omadia/channel-sdk';
+import { resolveChatAgentForChannel } from '@idaria/channel-sdk';
 
 // channelType is constant for the plugin; channelKey is the conversation the
 // operator bound in the dashboard.
@@ -126,7 +126,7 @@ The manifest `channel.transport.kind` is one of `webhook`, `websocket`,
 
 ### Inbound: the webhook route
 
-**Webhook** (the example). The sender is an external system without an omadia
+**Webhook** (the example). The sender is an external system without an idaria
 session, so a default `'session'` route would answer it with 401. Register the
 webhook with `auth: 'custom'`, declare its prefix in `permissions.public_paths`
 and verify every request yourself. `body: 'raw'` gives you the bytes the
@@ -214,7 +214,7 @@ The host resolves a plugin's bare imports against **its own** `node_modules`.
 Anything it doesn't already ship — `discord.js`, `@slack/web-api`, your SDK —
 must be **bundled** into `dist/plugin.js`. That's why the build uses esbuild,
 not plain `tsc`: it inlines your non-host dependencies and keeps only the
-host-provided peers (`@omadia/*`, `express`) external. You get this for free —
+host-provided peers (`@idaria/*`, `express`) external. You get this for free —
 just `npm install` the SDK as a normal `dependency` and run `npm run build`.
 
 ## Capabilities & adapters

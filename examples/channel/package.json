@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "main": "dist/plugin.js",
-  "description": "Example Omadia channel: accepts inbound JSON webhooks, drives a turn, returns the reply.",
+  "description": "Example idaria channel: accepts inbound JSON webhooks, drives a turn, returns the reply.",
   "license": "MIT",
   "scripts": {
     "typecheck": "tsc --noEmit",

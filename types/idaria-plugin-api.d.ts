@@ -1,8 +1,8 @@
 /**
- * Local type stubs for `@omadia/plugin-api` 1.53.0.
- * Last synced against byte5ai/omadia @ dc0df0730c4ba4e5e93bb74eec23a5a31f59f087 (2026-11-04).
+ * Local type stubs for `@idaria/plugin-api` 1.53.0.
+ * Last synced against byte5ai/idaria @ dc0df0730c4ba4e5e93bb74eec23a5a31f59f087 (2026-11-04).
  *
- * The real package is provided by the Omadia host at runtime — it is NOT
+ * The real package is provided by the idaria host at runtime — it is NOT
  * published to npm, so you do not (and cannot) `npm install` it. These ambient
  * declarations mirror the host's public surface closely enough to compile your
  * plugin offline. At runtime the host injects the genuine implementations.
@@ -22,12 +22,12 @@
  * transcription, decision model, …). Consult the live source when you consume
  * one of those capabilities through `ctx.services`.
  *
- * Keep this file in sync with the Omadia version you target: the weekly
- * `SDK drift check` workflow compares it against byte5ai/omadia `main` and
+ * Keep this file in sync with the idaria version you target: the weekly
+ * `SDK drift check` workflow compares it against byte5ai/idaria `main` and
  * opens an issue when they diverge. See `middleware/packages/plugin-api/CHANGELOG.md`
- * in the Omadia repo for what each version added.
+ * in the idaria repo for what each version added.
  */
-declare module '@omadia/plugin-api' {
+declare module '@idaria/plugin-api' {
 
   // ──────────────────────────────────────────────────────────────────────
   // pluginContext.ts
@@ -322,7 +322,7 @@ declare module '@omadia/plugin-api' {
    * proper semver when a real breakage case appears.
    *
    * Difference to `depends_on`:
-   *   - `depends_on` names a SPECIFIC plugin id (`@omadia/memory`).
+   *   - `depends_on` names a SPECIFIC plugin id (`@idaria/memory`).
    *     Tight coupling — only that exact plugin satisfies the link.
    *   - `requires` names a CAPABILITY. Any provider that matches the name+major
    *     satisfies the link. Lets the memory layer be swapped (filesystem-impl
@@ -465,7 +465,7 @@ declare module '@omadia/plugin-api' {
    * Accessor for plugin-bereitgestellte (plugin-provided) services.
    *
    * Difference from secrets/config: those are kernel-owned per-plugin resources.
-   * Services come from OTHER plugins — e.g. `@omadia/knowledge-graph`
+   * Services come from OTHER plugins — e.g. `@idaria/knowledge-graph`
    * provides 'graph', 'bus', 'embeddings'. A consumer plugin accesses them
    * generically:
    *
@@ -663,7 +663,7 @@ declare module '@omadia/plugin-api' {
        *  handle the plugin's `close()` MUST invoke. */
       registerHandler(name: string, handler: NativeToolHandler, options?: ToolRegistrationOptions): () => void;
       /** Invoke a registered native tool OUTSIDE the orchestrator turn loop.
-       *  Powers the deterministic canvas refresh (omadia-ui#5): a recorded
+       *  Powers the deterministic canvas refresh (idaria-ui#5): a recorded
        *  source query is re-executed with no LLM in the seat. Resolves to the
        *  handler's string result; rejects when the tool is unknown or was
        *  registered without a handler. NOTE: this bypasses the per-turn
@@ -745,10 +745,10 @@ declare module '@omadia/plugin-api' {
    *    with a Microsoft Teams tab SSO token (`Authorization: Bearer`, from
    *    `microsoftTeams.authentication.getAuthToken()`): RS256 signature against
    *    Entra's keys, the tenant and app id of a bot of the installed
-   *    `@omadia/channel-teams`, issued to a Teams / Microsoft 365 client, a
+   *    `@idaria/channel-teams`, issued to a Teams / Microsoft 365 client, a
    *    delegated token of a tenant member (no guest), within its lifetime.
    *    The handler finds the user on `req.teamsSsoUser`
-   *    ({@link TeamsSsoUser}). Any failure is the same 401 with no reason. PURE: an omadia session cookie does NOT open it — a
+   *    ({@link TeamsSsoUser}). Any failure is the same 401 with no reason. PURE: an idaria session cookie does NOT open it — a
    *    route that also wants operator access registers a second `'session'`
    *    router on another prefix. A Teams tab's own page load carries no
    *    bearer, so the HTML shell lives on a `'public'` route and stays
@@ -856,7 +856,7 @@ declare module '@omadia/plugin-api' {
       }): string;
       /**
        * Sign arbitrary claims into a short-lived (10-min default) HS512 state
-       * token. The kernel sets `iss=omadia`, `aud=plugin:<thisPluginId>`, and the
+       * token. The kernel sets `iss=idaria`, `aud=plugin:<thisPluginId>`, and the
        * issued-at/expiry — the plugin only supplies its own claims (e.g. a nonce,
        * a return path). Use the result as the `state` query-param of the flow.
        */
@@ -1066,7 +1066,7 @@ declare module '@omadia/plugin-api' {
        * from the cookie (a plugin cannot name somebody else as the actor) and
        * stamps the calling plugin's id into the row. `action` must be one the
        * kernel admits for the calling plugin and target (today the `api_key.*`
-       * lifecycle events of `@omadia/channel-api`); anything else is refused, as
+       * lifecycle events of `@idaria/channel-api`); anything else is refused, as
        * are payloads over 4 KB.
        *
        * Resolves `true` when the row was written, `false` when it was not (no
@@ -1455,7 +1455,7 @@ declare module '@omadia/plugin-api' {
   }
   /**
    * Host-side memory store contract. The unscoped, root-level interface that
-   * a memory-provider plugin (e.g. `@omadia/memory`) implements and
+   * a memory-provider plugin (e.g. `@idaria/memory`) implements and
    * publishes into the kernel's ServiceRegistry under the well-known name
    * `memoryStore`. All paths passed in are absolute virtual paths starting
    * with `/memories/...`; the backend maps them into its own namespace
@@ -1563,7 +1563,7 @@ declare module '@omadia/plugin-api' {
       /**
        * Ask the named agent a question. Returns the final answer string.
        *
-       * @param targetAgentId The full agent id, e.g. `'@omadia/agent-seo-analyst'`.
+       * @param targetAgentId The full agent id, e.g. `'@idaria/agent-seo-analyst'`.
        * @param question Natural-language question. Forwarded as the first user
        *   message to the sub-agent.
        * @throws {UnknownSubAgentError} no such agent registered in the host
@@ -1682,7 +1682,7 @@ declare module '@omadia/plugin-api' {
        *  `permissions.llm.max_tokens_per_call` when manifest sets a smaller cap. */
       readonly maxTokens?: number;
       readonly temperature?: number;
-      /** Reasoning effort (normalized, mirrors `@omadia/llm-provider-api`
+      /** Reasoning effort (normalized, mirrors `@idaria/llm-provider-api`
        *  `EffortLevel`). Providers/models without the knob ignore it. */
       readonly effort?: 'low' | 'medium' | 'high' | 'xhigh';
       /** `'off'` = no extended reasoning where the model allows it (a hint,
@@ -1881,7 +1881,7 @@ declare module '@omadia/plugin-api' {
    * permissions:
    *   sql:
    *     migrations: migrations   # optional; directory inside the package
-   *     ledger: omadia_verifier_migrations
+   *     ledger: idaria_verifier_migrations
    *     handoff: handoff-plan.json  # optional; run before `migrations`
    * ```
    */
@@ -2116,7 +2116,7 @@ declare module '@omadia/plugin-api' {
    * debugging their own integration finds it.
    *
    * Two kinds of producer build this notice:
-   *  - the kernel's dispatch seams (`@omadia/orchestrator`, `toolErrorRedaction`)
+   *  - the kernel's dispatch seams (`@idaria/orchestrator`, `toolErrorRedaction`)
    *    for an exception a tool handler THREW, with the turn id as the reference;
    *  - tool wrappers that catch an exception themselves and would otherwise
    *    return `Error: ${err.message}` ({@link toolErrorFromException}), with a
@@ -2241,7 +2241,7 @@ declare module '@omadia/plugin-api' {
   export function refusedToolErrorNotice(toolName: string, message: string): string;
   /**
    * The model-facing text for a kernel `ctx.http` block the tool did not catch.
-   * omadia refused that request, but the tool may have done something before it
+   * idaria refused that request, but the tool may have done something before it
    * (written a record, then failed to notify a host), so unlike a
    * {@link ToolRefusalError} the outcome stays unknown.
    */
@@ -2381,7 +2381,7 @@ declare module '@omadia/plugin-api' {
           readonly issues: readonly string[];
       };
       /**
-       * Optional structured output (Omadia UI, additive). Ignored by the existing
+       * Optional structured output (idaria UI, additive). Ignored by the existing
        * `string | LocalSubAgentToolResult` downcast in the sub-agent runner; the
        * canvas orchestrator (PR-9) is the first consumer that threads it.
        */
@@ -2397,7 +2397,7 @@ declare module '@omadia/plugin-api' {
       readonly limitSignal?: LimitSignal;
   }
   /**
-   * Optional structured-output envelope (Omadia UI, additive). The typed
+   * Optional structured-output envelope (idaria UI, additive). The typed
    * alternative to embedding a `_pendingStructuredPayload` JSON sentinel inside
    * the `output` string: a canvas-aware tool can hand Tier 2 structured data
    * directly. Classic consumers read `output`; canvas-aware consumers read
@@ -2425,7 +2425,7 @@ declare module '@omadia/plugin-api' {
        * tool-spec contract rejects unknown fields and PII metadata is a
        * runtime concern, not a model-facing one.
        *
-       * See `@omadia/plugin-api`'s `piiAnnotation.ts` for the full schema
+       * See `@idaria/plugin-api`'s `piiAnnotation.ts` for the full schema
        * and path-syntax rationale.
        */
       piiFields?: readonly ToolPIIField[];
@@ -2468,7 +2468,7 @@ declare module '@omadia/plugin-api' {
    *   3. Masking no longer depends on a probabilistic detector at all.
    *
    * The NER sidecar has since been removed entirely: redaction is now the
-   * Privacy Shield v4 Data-Plane Boundary (@omadia/plugin-privacy-guard), which
+   * Privacy Shield v4 Data-Plane Boundary (@idaria/plugin-privacy-guard), which
    * interns every tool result into a server-held Dataset Store and lets only a
    * shape-classified, masked Digest cross the LLM wire. These tool-side
    * annotations remain the precise, id-anchored layer on top of that boundary.
@@ -2703,7 +2703,7 @@ declare module '@omadia/plugin-api' {
 
   /**
    * `TargetRef` — the single canonical way to address "a target" anywhere in the
-   * Omadia UI canvas protocol. Beam targets, Class-D `_pendingMutation.target`,
+   * idaria UI canvas protocol. Beam targets, Class-D `_pendingMutation.target`,
    * `suggestedActions.target`, `surface_local_action.target` and
    * `surface_mutation_resolved` correlation all use this one discriminated union.
    *
@@ -2852,7 +2852,7 @@ declare module '@omadia/plugin-api' {
    *  `props`; the namespace string is what the plugin declared in its
    *  manifest's `permissions.graph.entity_systems`. */
    | 'PluginEntity'
-  /** Slice 1b — channel-agnostic Omadia identity (cluster root). */
+  /** Slice 1b — channel-agnostic idaria identity (cluster root). */
    | 'User'
   /** Slice 1b — channel-bound leaf node carrying raw platform id +
    *  optional verified email for cross-channel cluster-merge. */
@@ -3103,7 +3103,7 @@ declare module '@omadia/plugin-api' {
   // ──────────────────────────────────────────────────────────────────────
 
   /**
-   * Omadia UI — write-tool capability contract (additive, plugin-api).
+   * idaria UI — write-tool capability contract (additive, plugin-api).
    *
    * A Tier-3 tool that mutates data declares its write capabilities in its
    * manifest so Tier 2 can derive inline-edit affordances (`editable` /

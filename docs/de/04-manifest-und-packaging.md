@@ -27,14 +27,14 @@ identity:
   categories: ["examples"]     # optionale Store-Facetten
 
 compat:
-  core: ">=1.78.0 <2.0"        # Bereich der @omadia/plugin-api-Version DES HOSTS;
+  core: ">=1.78.0 <2.0"        # Bereich der @idaria/plugin-api-Version DES HOSTS;
                                # geprüft bei Upload und Installation (Default ">=1.0 <2.0").
                                # Die neuen Kinds und agent_templates brauchen >=1.78.0
   node: ">=20"                 # optional
 
 depends_on: []                 # Plugin-Ids, die vorher installiert sein müssen;
                                # ihre Secrets/Config sind über deine lesbar
-                               # (z. B. "@omadia/memory", wenn du ctx.memory nutzt)
+                               # (z. B. "@idaria/memory", wenn du ctx.memory nutzt)
 
 provides: []                   # Capabilities, die du anbietest: "name@<major>"
 requires: []                   # Capabilities, die bereitgestellt sein MÜSSEN
@@ -80,7 +80,7 @@ permissions:                   # Least-Privilege; weggelassen = verweigert
                                          # memoryStore@1, z. B. ["pairings"]; das erste
                                          # Plugin, das einen Baum benutzt, besitzt ihn.
                                          # core und _* nur lesbar, private Bäume
-                                         # unerreichbar (omadia ADR-0256)
+                                         # unerreichbar (idaria ADR-0256)
   graph:
     reads:  []                           # Node-Labels, z. B. "Turn", "Person"
     writes: []
@@ -95,7 +95,7 @@ permissions:                   # Least-Privilege; weggelassen = verweigert
                                          # → ctx.net (SMTP, IMAP, …)
     web_scanner: false                   # true → ctx Web-Scanner-Oberfläche
     audit_mode: "single-host"            # single-host | allowlist | public-web
-  public_paths: []                       # Prefixe, die OHNE omadia-Session ausgeliefert
+  public_paths: []                       # Prefixe, die OHNE idaria-Session ausgeliefert
                                          # werden (auth 'public' | 'custom' | 'teams-sso');
                                          # der Operator gibt jeden einzeln frei
   sql:                                   # plugin-eigene Postgres-Tabellen → ctx.sql,
@@ -183,7 +183,7 @@ channel:
 | `channel` | Eine Oberfläche, die Nutzer-Nachrichten rein- und Antworten rausroutet. |
 | `model` | Ein Modell-, Embedding- oder Transkriptions-Anbieter; nur das Modell-Gateway des Kernels ruft ihn auf. |
 | `archetype` | Eine Art von Agent, im Agent Builder wählbar. |
-| `system-module` | Infrastruktur von omadia selbst. |
+| `system-module` | Infrastruktur von idaria selbst. |
 | `agent-template` | Nur Agent-Vorlagen, keine Tools. |
 
 `agent` und `extension` sind ausgemustert. Eine frühere `extension` ist ein
@@ -210,14 +210,14 @@ Agent-Vorlage.
 Alles unten ist **optional** und defaultet auf den sicheren/Aus-Wert — deklarier
 ein Feld nur, wenn du die Capability nutzt, die es gated.
 
-- **`compat.core`** — ein Semver-Bereich über die `@omadia/plugin-api`-Version
+- **`compat.core`** — ein Semver-Bereich über die `@idaria/plugin-api`-Version
   **des Hosts**, denn gegen die linkt dein Plugin zur Laufzeit. Der Host lehnt
   eine ZIP, deren Bereich ihn ausschließt, beim Upload
   (`package.incompatible_core`) und bei der Installation
   (`install.incompatible_core`) ab; ein ungültiger Bereich wird ebenfalls
   abgelehnt. Setz die Untergrenze auf die plugin-api-Version, die das Neueste
   eingeführt hat, das du nutzt (jede Ergänzung steht in
-  `middleware/packages/plugin-api/CHANGELOG.md` im omadia-Repo), und behalte
+  `middleware/packages/plugin-api/CHANGELOG.md` im idaria-Repo), und behalte
   `<2.0`. Default `">=1.0 <2.0"`.
 - **`depends_on`** — konkrete Plugin-Ids. Die Installation wird abgelehnt,
   solange sie nicht installiert sind, und dein `ctx.secrets` / `ctx.config`
@@ -232,7 +232,7 @@ ein Feld nur, wenn du die Capability nutzt, die es gated.
   `ctx.services.get`/`getOptional` werfen `ServiceNotDeclaredError` für einen
   Namen, der nirgends deklariert ist.
 - **`permissions.public_paths`** — URL-Prefixe, die das Plugin ohne
-  omadia-Session ausliefern will, für `ctx.routes.register(prefix, router,
+  idaria-Session ausliefern will, für `ctx.routes.register(prefix, router,
   { auth: 'public' | 'custom' | 'teams-sso' })` und für `body: 'raw'`. Das
   registrierte Prefix muss **unterhalb** eines Eintrags liegen, sonst wirft
   `register()`. Jeder Eintrag ist ein schlichter Pfad mit mindestens zwei
@@ -248,12 +248,12 @@ ein Feld nur, wenn du die Capability nutzt, die es gated.
   Löst das Plugin zusätzlich den geteilten `graphPool` auf, darf jedes
   Statement nur die eigenen Tabellen nennen: Ein Statement mit einer
   Kernel-Tabelle, einem `$$`-Body, `DO`, `CREATE FUNCTION` oder einer
-  SQL-Text-Funktion wird mit `SqlTableRefusedError` abgelehnt (omadia ADR-0255).
+  SQL-Text-Funktion wird mit `SqlTableRefusedError` abgelehnt (idaria ADR-0255).
 - **`permissions.memory.trees`** — Top-Level-Bäume unter `/memories`, die das
   `memoryStore@1` des Plugins lesen und ändern darf. Das erste Plugin, das
   einen Baum benutzt, besitzt ihn; jedes andere bekommt `MemoryPathError`.
   Jedes Plugin liest `core` und die `_*`-Bäume und ändert keinen davon
-  (omadia ADR-0256).
+  (idaria ADR-0256).
 - **`jobs`** — geplante Background-Arbeit (`{ name, schedule, timeout_ms,
   overlap }`; `schedule` ist ein Cron-String, `{ cron }` oder
   `{ interval_ms }`; `overlap: skip | queue`). Braucht den Host-Scheduler;
@@ -325,9 +325,9 @@ ein Feld nur, wenn du die Capability nutzt, die es gated.
 ### `setup.guide` — Anleitung für das Drittsystem
 
 `setup.guide` ist eine **optionale** lokalisierte Markdown-Anleitung, die
-automatisch auf der Hub-Seite deines Plugins und im omadia-Store neben dem
+automatisch auf der Hub-Seite deines Plugins und im idaria-Store neben dem
 Install-Formular gerendert wird. Damit erklärst du, was der Operator **außerhalb**
-von omadia tun muss — einen Discord-Bot anlegen, eine Azure-AD-App registrieren,
+von idaria tun muss — einen Discord-Bot anlegen, eine Azure-AD-App registrieren,
 einen API-Key holen. Sie ist nach Locale gekeyt (`en`, `de`, …); liefere
 mindestens `en` mit. Markdown unterstützt Überschriften, nummerierte Listen,
 Links und Code. Sie ist reine Anzeige (wird nie ausgeführt) und wird unverändert
@@ -353,14 +353,14 @@ Regeln:
 
 ## Hochladen
 
-Im omadia-Admin-UI unter *Store* den lokalen Tab öffnen und die ZIP in die
+Im idaria-Admin-UI unter *Store* den lokalen Tab öffnen und die ZIP in die
 Upload-Fläche ziehen. Der Host validiert das Manifest, prüft `compat.core`
 gegen seine plugin-api-Version, prüft auf fehlende Host-Peers und registriert
 das Plugin; *Installieren* rendert dann das Setup-Formular und fragt nach den
 Freigaben, die dein Manifest anfordert (öffentliche Pfade, SQL, …).
 
-**Der omadia-Hub** unter [hub.omadia.ai](https://hub.omadia.ai) ist die
-öffentliche Registry. Jeder omadia-Host listet ihn unter *Store → Hub* und
+**Der idaria-Hub** unter [hub.idaria.ai](https://hub.idaria.ai) ist die
+öffentliche Registry. Jeder idaria-Host listet ihn unter *Store → Hub* und
 installiert daraus, nachdem er den `sha256` der ZIP geprüft hat. Das
 Veröffentlichen (`POST /api/publish`) braucht das Publish-Token des Hubs, das
 der Hub-Betreiber hält; ohne Token reichst du die ZIP direkt weiter. Die ZIP,

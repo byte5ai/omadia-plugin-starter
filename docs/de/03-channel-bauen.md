@@ -11,8 +11,8 @@ die Antwort zurück. Das ausgearbeitete Beispiel ist
 Channels nehmen ein **zweites Argument**, `core`:
 
 ```ts
-import type { PluginContext } from '@omadia/plugin-api';
-import type { ChannelHandle, CoreApi, IncomingTurn } from '@omadia/channel-sdk';
+import type { PluginContext } from '@idaria/plugin-api';
+import type { ChannelHandle, CoreApi, IncomingTurn } from '@idaria/channel-sdk';
 
 export async function activate(ctx: PluginContext, core: CoreApi): Promise<ChannelHandle> {
   // …Transport öffnen, Routen mounten…
@@ -44,7 +44,7 @@ import {
   type ChannelHandle,
   type CoreApi,
   type IncomingTurn,
-} from '@omadia/channel-sdk';
+} from '@idaria/channel-sdk';
 
 const turn: IncomingTurn = {
   channelId: ctx.agentId,
@@ -108,7 +108,7 @@ unterschiedliche `(channelType, channelKey)`-Routen bindet — **MUSS beide
 setzen** und den gebundenen Agent **pro Turn** auflösen:
 
 ```ts
-import { resolveChatAgentForChannel } from '@omadia/channel-sdk';
+import { resolveChatAgentForChannel } from '@idaria/channel-sdk';
 
 // channelType ist konstant fürs Plugin; channelKey ist die Konversation,
 // die der Operator im Dashboard gebunden hat.
@@ -129,7 +129,7 @@ Das Manifest-`channel.transport.kind` ist eines von `webhook`, `websocket`,
 ### Eingang: die Webhook-Route
 
 **Webhook** (das Beispiel). Der Absender ist ein externes System ohne
-omadia-Session, eine Default-Route mit `'session'` würde ihm also mit 401
+idaria-Session, eine Default-Route mit `'session'` würde ihm also mit 401
 antworten. Registriere den Webhook mit `auth: 'custom'`, deklariere sein
 Prefix in `permissions.public_paths` und prüfe jeden Request selbst.
 `body: 'raw'` liefert dir die Bytes, die der Absender signiert hat:
@@ -218,7 +218,7 @@ Der Host löst die Bare-Imports eines Plugins gegen sein **eigenes**
 `@slack/web-api`, dein SDK — muss in `dist/plugin.js` **gebundelt** werden.
 Darum nutzt der Build esbuild statt schlichtes `tsc`: Es inlinet deine
 Nicht-Host-Abhängigkeiten und lässt nur die host-bereitgestellten Peers
-(`@omadia/*`, `express`) external. Das kriegst du geschenkt — `npm install` das
+(`@idaria/*`, `express`) external. Das kriegst du geschenkt — `npm install` das
 SDK als normale `dependency` und führ `npm run build` aus.
 
 ## Capabilities & Adapters
