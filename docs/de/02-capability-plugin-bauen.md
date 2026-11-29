@@ -21,7 +21,7 @@ Ein Plugin ist nur die Lieferform. Sein Manifest-`identity.kind` ist einer von:
 | `channel` | Eine Oberfläche, die Nutzer-Nachrichten rein- und Antworten rausroutet ([03](./03-channel-bauen.md)). |
 | `model` | Ein Modell-, Embedding- oder Transkriptions-Anbieter; nur das Modell-Gateway des Kernels ruft ihn auf. |
 | `archetype` | Eine Art von Agent (wie sich ein Agent verhält), im Agent Builder wählbar. |
-| `system-module` | Infrastruktur von omadia selbst. |
+| `system-module` | Infrastruktur von idaria selbst. |
 | `agent-template` | Nur Vorlagen (siehe unten), keine Tools. |
 
 `agent` und `extension` sind **ausgemustert** (`provider` und `ui` sind
@@ -77,7 +77,7 @@ Manifest ablehnen. Erlaubte Persona-Achsen: `formality`, `directness`,
 ## Der Vertrag
 
 ```ts
-import type { PluginContext } from '@omadia/plugin-api';
+import type { PluginContext } from '@idaria/plugin-api';
 
 export const PLUGIN_ID = '@acme/tool-hello' as const;
 
@@ -182,7 +182,7 @@ throw Object.assign(new Error('Ticket ids are numeric, e.g. 4711.'), {
 Hosts erkennen ihn am `name` (ab plugin-api 1.28.0). Diese Form lädt also auch
 auf einem älteren Host, der ihn wie jeden anderen Fehler zurückhält. Setzt du
 den Host ohnehin voraus, geht auch
-`import { ToolRefusalError } from '@omadia/plugin-api'`.
+`import { ToolRefusalError } from '@idaria/plugin-api'`.
 
 ## Konfiguration & Secrets lesen
 
@@ -202,7 +202,7 @@ deren Secrets über den Key, ohne sie zu benennen. Deklariere ein Feld also nur
 selbst, wenn es kein Parent schon hat.
 
 > **Sag dem Operator, wie er an diese Werte kommt.** Für alles, was er
-> *außerhalb* von omadia einrichten muss (API-Key erstellen, App registrieren),
+> *außerhalb* von idaria einrichten muss (API-Key erstellen, App registrieren),
 > ergänze ein lokalisiertes `setup.guide` im Manifest. Es erscheint neben
 > diesen Feldern auf der Hub-Seite und im Store. Siehe
 > [Manifest & Packaging](./04-manifest-und-packaging.md).
@@ -221,7 +221,7 @@ import {
   classifyHttpAuthFailure,
   type PluginConnectionVerdict,
   type PluginContext,
-} from '@omadia/plugin-api';
+} from '@idaria/plugin-api';
 
 export async function verifyConnection(ctx: PluginContext): Promise<PluginConnectionVerdict> {
   try {
@@ -336,7 +336,7 @@ Express-Router: Deaktivierungs-Guard → Auth → Body-Parser → dein Router.
 
 | Modus | Wer kommt rein |
 | --- | --- |
-| `'session'` | Requests mit gültiger omadia-Operator-Session. Auf **jedem** Prefix, `/p/…` eingeschlossen: Kein Prefix ist ausgenommen. |
+| `'session'` | Requests mit gültiger idaria-Operator-Session. Auf **jedem** Prefix, `/p/…` eingeschlossen: Kein Prefix ist ausgenommen. |
 | `'public'` | Alle. Nur für Inhalte, die jeder sehen darf, etwa eine Seitenhülle ohne Daten. |
 | `'custom'` | Alle, und dein Router sagt zu, jeden Request selbst zu authentifizieren (Webhook-HMAC, OAuth-`state`, signierte Links). |
 | `'teams-sso'` | Requests mit gültigem Microsoft-Teams-SSO-Token, das der Host prüft (ab plugin-api 1.51.0). Siehe unten. |
@@ -381,7 +381,7 @@ nimm `ctx.uiRoutes.registerNav({ navId, label: { en, de }, href })` (oder
 
 ### Dieselbe Seite als Teams-Tab
 
-Ein Teams-Tab öffnet seine URL als schlichten GET: kein omadia-Session-Cookie,
+Ein Teams-Tab öffnet seine URL als schlichten GET: kein idaria-Session-Cookie,
 kein Token. Eine `'session'`-Seite antwortet in Teams deshalb mit 401. Behebe
 das **nicht**, indem du eine Seite mit Daten auf `'public'` oder `'custom'`
 stellst. Nimm das Muster, das das Beispiel umsetzt
@@ -437,12 +437,12 @@ permissions:
 - **Der `uiRoutes`-Eintrag** zeigt auf die Hülle (`/teams<path>`), weil
   channel-teams genau diesen Pfad als Tab-URL festhält.
 - **Wer reinkommt.** Der Host prüft die Signatur des Tokens gegen Entra, dass
-  es für einen Bot des installierten, aktiven `@omadia/channel-teams` an einen
+  es für einen Bot des installierten, aktiven `@idaria/channel-teams` an einen
   Teams- oder Microsoft-365-Client ausgestellt wurde, dass es ein delegiertes
   Token eines **Mitglieds** des Tenants ist (Gastkonten, private
   Microsoft-Konten und reine App-Tokens werden abgewiesen), und seine
   Laufzeit. Jeder Fehler ist derselbe
-  `401 {"code":"auth.teams_sso_required"}`. Ein omadia-Session-Cookie öffnet
+  `401 {"code":"auth.teams_sso_required"}`. Ein idaria-Session-Cookie öffnet
   eine `'teams-sso'`-Route **nicht**. Jedes Mitglied des Bot-Tenants kann den
   Tab öffnen; die Freigabe des Pfads ist die Zustimmung des Operators zu dieser
   Reichweite. Zum Einschränken autorisierst du im Handler auf
@@ -459,7 +459,7 @@ Plugin-Code.
 
 ### Ein Webhook
 
-Eine Route, die ein externes System ohne omadia-Credential aufruft, nimmt
+Eine Route, die ein externes System ohne idaria-Credential aufruft, nimmt
 `auth: 'custom'` und prüft jeden Request selbst. Für eine HMAC-Signatur nimm
 `body: 'raw'` und signiere die Bytes, wie sie ankamen. Genau das macht das
 Channel-Beispiel; siehe [03 · Channel bauen](./03-channel-bauen.md#eingang-die-webhook-route).
@@ -498,7 +498,7 @@ Lade sie über **Admin-UI → Store → Upload** hoch, füll das Setup-Formular 
 leg im Agent Builder einen Agenten aus der Vorlage `greeter-de` an (oder gewähre
 das Plugin einem bestehenden) und sprich ihn an (z.B. *„Sag Hallo zu Ada."*). Die Browser-Seite liegt
 unter `/p/tool-hello/greetings`; der Teams-Tab braucht die Freigabe von
-`/p/tool-hello/teams` und ein aktives `@omadia/channel-teams`.
+`/p/tool-hello/teams` und ein aktives `@idaria/channel-teams`.
 
 ## Viele Tools
 

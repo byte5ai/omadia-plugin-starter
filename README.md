@@ -1,18 +1,18 @@
 <div align="center">
 
-# omadia plugin starter
+# idaria plugin starter
 
-### Build your own [omadia](https://omadia.ai) plugin or channel, and package it into an uploadable ZIP with one command.
+### Build your own [idaria](https://idaria.ai) plugin or channel, and package it into an uploadable ZIP with one command.
 
 A ready-to-fork template with two working examples and a build script that turns
-your code into the ZIP the omadia admin UI accepts. Clone it, fill in your logic,
+your code into the ZIP the idaria admin UI accepts. Clone it, fill in your logic,
 ship it.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](./LICENSE)
-[![Built for omadia](https://img.shields.io/badge/built%20for-omadia-2496ED.svg)](https://github.com/byte5ai/omadia)
+[![Built for idaria](https://img.shields.io/badge/built%20for-idaria-2496ED.svg)](https://github.com/byte5ai/idaria)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6.svg?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
-[**Main repo**](https://github.com/byte5ai/omadia) · [**Website**](https://omadia.ai) · [**Plugin hub**](https://hub.omadia.ai) · [**Quickstart**](#quickstart) · [**Docs**](#documentation)
+[**Main repo**](https://github.com/byte5ai/idaria) · [**Website**](https://idaria.ai) · [**Plugin hub**](https://hub.idaria.ai) · [**Quickstart**](#quickstart) · [**Docs**](#documentation)
 
 🇩🇪 Diese Anleitung gibt es auch [auf Deutsch](./README.de.md).
 
@@ -20,12 +20,12 @@ ship it.
 
 ---
 
-omadia is an agentic OS: every capability, channel and model is a **plugin**
+idaria is an agentic OS: every capability, channel and model is a **plugin**
 the host loads, configures and sandboxes at runtime. A plugin is only the
 delivery form; agents are built in the Agent Builder and receive the tools of
 the plugins an operator grants them. This repository is a ready-to-fork
 template with two working examples and a build script that turns your code into
-the ZIP the omadia admin UI accepts.
+the ZIP the idaria admin UI accepts.
 
 ---
 
@@ -41,7 +41,7 @@ A plugin's manifest `identity.kind` is one of:
 | `channel` | A surface (Discord, Slack, a webhook…) that routes user messages in and replies back out. | [`examples/channel`](./examples/channel) |
 | `model` | A model, embeddings or transcription provider; only the kernel's model gateway calls it. | |
 | `archetype` | A kind of agent, selectable in the Agent Builder. | |
-| `system-module` | Infrastructure of omadia itself. | |
+| `system-module` | Infrastructure of idaria itself. | |
 | `agent-template` | Only agent templates, no tools. | |
 
 `agent` and `extension` are **retired** kinds (an old `extension` is a
@@ -93,10 +93,10 @@ npm run typecheck
 npm run build
 ```
 
-Then open the omadia **admin UI → Store → Upload** and drop the ZIP in.
+Then open the idaria **admin UI → Store → Upload** and drop the ZIP in.
 
 > ℹ️ Two ways to ship a plugin. Upload the ZIP in the admin UI, or publish it to
-> the **omadia hub** at [hub.omadia.ai](https://hub.omadia.ai) and install it
+> the **idaria hub** at [hub.idaria.ai](https://hub.idaria.ai) and install it
 > from there on any host. The ZIP you build here is exactly what both accept.
 
 ---
@@ -110,7 +110,7 @@ your code (src/plugin.ts)
    dist/plugin.js  +  manifest.yaml  +  assets/
         │   zip
         ▼
-   out/<id>-<version>.zip  ──upload──▶  omadia host
+   out/<id>-<version>.zip  ──upload──▶  idaria host
                                           loads dist/plugin.js
                                           calls activate(ctx[, core])
 ```
@@ -124,14 +124,14 @@ handed to you through `ctx`, scoped to what your manifest declares.
 ## Repository layout
 
 ```
-omadia-plugin-starter/
+idaria-plugin-starter/
 ├── README.md / README.de.md     ← you are here
 ├── docs/en/ · docs/de/          ← full guides (bilingual)
 ├── scripts/build-zip.mjs        ← the esbuild→zip build (shared by examples)
 ├── tsconfig.base.json           ← shared compiler config
 ├── types/                       ← local SDK type stubs (compile offline)
-│   ├── omadia-plugin-api.d.ts
-│   └── omadia-channel-sdk.d.ts
+│   ├── idaria-plugin-api.d.ts
+│   └── idaria-channel-sdk.d.ts
 └── examples/
     ├── tool-plugin/             ← @acme/tool-hello (kind tool + agent templates)
     └── channel/                 ← @acme/channel-webhook
@@ -139,21 +139,21 @@ omadia-plugin-starter/
 
 ### About the SDK type stubs
 
-`@omadia/plugin-api` and `@omadia/channel-sdk` are **provided by the omadia
+`@idaria/plugin-api` and `@idaria/channel-sdk` are **provided by the idaria
 host at runtime**. They are not published to npm, so you neither install nor
 bundle them. To let your plugin typecheck offline, this repo ships faithful
 type stubs in [`types/`](./types). The build marks the real packages as
 `external`, so the host supplies the genuine implementations.
 
-`types/omadia-plugin-api.d.ts` mirrors **`@omadia/plugin-api` 1.53.0**: the
+`types/idaria-plugin-api.d.ts` mirrors **`@idaria/plugin-api` 1.53.0**: the
 plugin-authoring modules are copied verbatim from that version's compiled
 declarations, so route auth modes (`'session' | 'public' | 'custom' |
 'teams-sso'`), `TeamsSsoUser`, `verifyConnection`, `ctx.sql` and the rest of
 `ctx` are typed exactly as the host defines them. The version and commit are
 in the file header. A weekly workflow (`SDK drift check`) compares both stubs
-against omadia `main` and opens an issue when they drift. State the host
+against idaria `main` and opens an issue when they drift. State the host
 versions your plugin supports in the manifest's `compat.core`
-([01 · Getting started](./docs/en/01-getting-started.md#which-omadia-version-you-build-against)).
+([01 · Getting started](./docs/en/01-getting-started.md#which-idaria-version-you-build-against)).
 
 ---
 

@@ -1,9 +1,9 @@
 # Example: `@acme/channel-webhook`
 
-A minimal omadia **channel** plugin. It accepts an inbound, HMAC-signed JSON
+A minimal idaria **channel** plugin. It accepts an inbound, HMAC-signed JSON
 webhook, drives an orchestrator turn, and returns the assembled reply. The
 webhook is registered with `auth: 'custom'` + `body: 'raw'` under a declared
-`permissions.public_paths` entry, because the sender has no omadia session. Use it as the skeleton
+`permissions.public_paths` entry, because the sender has no idaria session. Use it as the skeleton
 for a real platform adapter (Discord, Slack, Telegram, …).
 
 ## What's here
@@ -23,7 +23,7 @@ npm run build -w examples/channel
 # → examples/channel/out/acme-channel-webhook-0.1.0.zip
 ```
 
-Upload that ZIP in the omadia admin UI (**Store → Upload**).
+Upload that ZIP in the idaria admin UI (**Store → Upload**).
 
 ## Try the flow (after install)
 
@@ -33,7 +33,7 @@ Set the signing secret, grant the public path `/api/example-channel/webhook`
 ```bash
 BODY='{ "text": "hello", "conversationId": "c1", "userId": "u1" }'
 SIG="sha256=$(printf '%s' "$BODY" | openssl dgst -sha256 -hmac "$SIGNING_SECRET" | sed 's/^.* //')"
-curl -X POST https://<your-omadia-host>/api/example-channel/webhook \
+curl -X POST https://<your-idaria-host>/api/example-channel/webhook \
   -H 'content-type: application/json' \
   -H "x-signature-256: $SIG" \
   -d "$BODY"

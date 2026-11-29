@@ -1,17 +1,17 @@
 /**
- * Local type stubs for `@omadia/channel-sdk`.
- * Last synced against byte5ai/omadia @ 327ddf89250eb36a5e0b1965dafc82139a40d4c6 (2026-07-08),
- * plus the `text_retract` stream event (byte5ai/omadia #1500). The rest of
+ * Local type stubs for `@idaria/channel-sdk`.
+ * Last synced against byte5ai/idaria @ 327ddf89250eb36a5e0b1965dafc82139a40d4c6 (2026-07-08),
+ * plus the `text_retract` stream event (byte5ai/idaria #1500). The rest of
  * this stub has NOT been re-synced since; the weekly SDK drift check lists the
- * additive fields it lacks. The `@omadia/plugin-api` stub next to it is synced
+ * additive fields it lacks. The `@idaria/plugin-api` stub next to it is synced
  * to 1.53.0.
  *
- * Like `@omadia/plugin-api`, this package is provided by the Omadia host at
+ * Like `@idaria/plugin-api`, this package is provided by the idaria host at
  * runtime and is not on npm. These declarations let a channel compile offline.
- * The live contract lives in the Omadia source under
+ * The live contract lives in the idaria source under
  * `middleware/packages/harness-channel-sdk`.
  */
-declare module '@omadia/channel-sdk' {
+declare module '@idaria/channel-sdk' {
   export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH';
   export type LogLevel = 'debug' | 'info' | 'warn' | 'error';
 
@@ -72,17 +72,17 @@ declare module '@omadia/channel-sdk' {
     /** Per-deployment tenant id. Classic channels leave it unset. */
     tenantId?: string;
     /**
-     * Canvas target for this turn (Omadia UI). Classic channels never set it.
+     * Canvas target for this turn (idaria UI). Classic channels never set it.
      */
-    target?: import('@omadia/plugin-api').TargetRef;
+    target?: import('@idaria/plugin-api').TargetRef;
     /**
      * Per-container client view-state snapshot carried for referential
-     * continuity (Omadia UI). Classic channels never set it.
+     * continuity (idaria UI). Classic channels never set it.
      */
     viewState?: CanvasViewState;
     /**
      * `true` when the `viewState` blob or a container selection was truncated
-     * to stay within the payload budget (Omadia UI).
+     * to stay within the payload budget (idaria UI).
      */
     viewStateTruncated?: boolean;
   }
@@ -106,17 +106,17 @@ declare module '@omadia/channel-sdk' {
    * the per-container cap it is shipped as a clearly-marked truncated sample.
    */
   export type CanvasSelection =
-    | import('@omadia/plugin-api').TargetRef[]
+    | import('@idaria/plugin-api').TargetRef[]
     | {
         kind: 'truncated';
         includedCount: number;
         totalCount: number;
         /** first `includedCount` ids by viewState ordering */
-        sample: import('@omadia/plugin-api').TargetRef[];
+        sample: import('@idaria/plugin-api').TargetRef[];
       };
 
   /**
-   * Per-container view-state the Omadia UI client ships alongside a turn so
+   * Per-container view-state the idaria UI client ships alongside a turn so
    * the agent can resolve references against stable ids.
    */
   export type CanvasViewState = Record<
@@ -361,7 +361,7 @@ declare module '@omadia/channel-sdk' {
     | { type: 'steer_applied'; iteration: number; message: string }
     | { type: 'error'; message: string }
     /**
-     * Omadia UI canvas surface events (omadia-canvas-protocol/1.0). Additive;
+     * idaria UI canvas surface events (idaria-canvas-protocol/1.0). Additive;
      * channels not declaring the `'canvas'` capability default-ignore these.
      */
     | SurfaceStreamEvent;
@@ -388,7 +388,7 @@ declare module '@omadia/channel-sdk' {
     signedToken: string;
     /** ISO 8601 timestamp */
     expiresAt: string;
-    /** protocol 1.1 (omadia-ui#5): true -> the server can re-resolve this data
+    /** protocol 1.1 (idaria-ui#5): true -> the server can re-resolve this data
      *  deterministically (a refresh recipe exists); the client may surface an
      *  instant-refresh affordance. Absent = unknown (agent-fallback refresh). */
     refreshable?: boolean;
@@ -459,7 +459,7 @@ declare module '@omadia/channel-sdk' {
     effect: 'preview' | 'durable';
     operation: string;
     params: unknown;
-    target: import('@omadia/plugin-api').TargetRef;
+    target: import('@idaria/plugin-api').TargetRef;
   }
 
   /** Render-side validation / dataRef denied / catalog op unknown / protocol mismatch. */
@@ -514,8 +514,8 @@ declare module '@omadia/channel-sdk' {
     displayName: string;
     /** Provider the session was minted by (`'local'` | `'entra'` | plugin id). */
     provider: string;
-    /** Omadia-Identity cluster root in the knowledge graph, when resolved. */
-    omadiaUserId?: string;
+    /** idaria-Identity cluster root in the knowledge graph, when resolved. */
+    idariaUserId?: string;
   }
 
   /** A transport-agnostic WebSocket the core hands to a channel. Text frames
@@ -579,7 +579,7 @@ declare module '@omadia/channel-sdk' {
      * polling loops via the supplied CoreApi.
      */
     activate(
-      ctx: import('@omadia/plugin-api').PluginContext,
+      ctx: import('@idaria/plugin-api').PluginContext,
       core: CoreApi,
     ): Promise<ChannelHandle>;
   }
@@ -659,7 +659,7 @@ declare module '@omadia/channel-sdk' {
      *  `confluence_get_page`. */
     readonly toolName: string;
     /** The originating plugin's agent-id (its manifest `identity.id`), e.g.
-     *  `@omadia/integration-confluence`. */
+     *  `@idaria/integration-confluence`. */
     readonly pluginId: string;
     /** Why the bypass fired this turn. `operator_setting` — the operator
      *  picked `bypass` (or scoped this tool via per-tool override) on the
@@ -1009,7 +1009,7 @@ declare module '@omadia/channel-sdk' {
     maskedValues?: readonly string[];
 
     /**
-     * Omadia UI canvas surface payload (omadia-canvas-protocol/1.0). Present when a
+     * idaria UI canvas surface payload (idaria-canvas-protocol/1.0). Present when a
      * canvas-aware turn produced an initial primitive tree. Channels not declaring
      * the `'canvas'` capability ignore it. Additive optional field (see stability
      * contract above) — sidecar, does NOT short-circuit the answer.
@@ -1039,7 +1039,7 @@ declare module '@omadia/channel-sdk' {
 
     /**
      * #332 Layer 2 — Direct Line. The verbatim answer of a sub-agent the USER
-     * directed input at (e.g. `@omadia #strategist …`), captured at the choke
+     * directed input at (e.g. `@idaria #strategist …`), captured at the choke
      * point and delivered as a HARNESS-owned, attributed segment INDEPENDENT of
      * the orchestrator's own `text`. The orchestrator can neither remove nor
      * rewrite it — its only sanctioned addition is an attributed, additive note
@@ -1246,25 +1246,25 @@ declare module '@omadia/channel-sdk' {
      */
     attachments?: ChatTurnAttachment[];
     /**
-     * Omadia UI canvas session id for this turn. Set only by the canvas
+     * idaria UI canvas session id for this turn. Set only by the canvas
      * channel; classic channels leave it unset.
      */
     canvasSessionId?: string;
     /**
-     * Structured UI action from an Omadia UI canvas client.
+     * Structured UI action from an idaria UI canvas client.
      */
     action?: { type: string; payload?: unknown; target?: unknown };
     /**
-     * Omadia UI: the TargetRef a TEXT turn is bound to.
+     * idaria UI: the TargetRef a TEXT turn is bound to.
      */
     target?: unknown;
     /**
-     * Omadia UI deterministic refresh: the client sends its current tree +
+     * idaria UI deterministic refresh: the client sends its current tree +
      * revision so a canvas-aware orchestrator can re-fetch only.
      */
     canvasRefresh?: { basedOnRevision: string; currentTree: unknown; scope?: string };
     /**
-     * Omadia UI in-place action: on a structured ACTION turn the client sends
+     * idaria UI in-place action: on a structured ACTION turn the client sends
      * its current tree + revision so a canvas-aware orchestrator can
      * synthesise on top of that live tree.
      */
@@ -1332,7 +1332,7 @@ declare module '@omadia/channel-sdk' {
      */
     maskedValues?: readonly string[];
     /**
-     * Omadia UI canvas surface payload.
+     * idaria UI canvas surface payload.
      */
     surface?: PendingCanvasSurface;
     /**
@@ -1434,7 +1434,7 @@ declare module '@omadia/channel-sdk' {
    * orchestrator is installed/active.
    */
   export function getChatAgentBundle(
-    ctx: import('@omadia/plugin-api').PluginContext,
+    ctx: import('@idaria/plugin-api').PluginContext,
   ): ChatAgentBundle | undefined;
 
   /**
@@ -1446,7 +1446,7 @@ declare module '@omadia/channel-sdk' {
    * message rather than silently dropping the turn.
    */
   export function getChatAgent(
-    ctx: import('@omadia/plugin-api').PluginContext,
+    ctx: import('@idaria/plugin-api').PluginContext,
   ): ChatAgent | undefined;
 
   // ── channelRouting.ts ────────────────────────────────────────────────────
@@ -1472,7 +1472,7 @@ declare module '@omadia/channel-sdk' {
   /**
    * Structural view of the orchestrator's `ChannelResolver` — the only surface a
    * channel plugin consumes. Kept structural so the SDK does not take a build
-   * dependency on `@omadia/orchestrator`.
+   * dependency on `@idaria/orchestrator`.
    */
   export interface ChannelBindingResolver {
     resolve(channelType: string, channelKey: string): ChannelResolveResult;
@@ -1490,7 +1490,7 @@ declare module '@omadia/channel-sdk' {
    * the singleton is available (orchestrator plugin inactive).
    */
   export function resolveChatAgentForChannel(
-    ctx: import('@omadia/plugin-api').PluginContext,
+    ctx: import('@idaria/plugin-api').PluginContext,
     channelType: string,
     channelKey: string,
   ): ChatAgent | undefined;
@@ -1654,7 +1654,7 @@ declare module '@omadia/channel-sdk' {
      *  plugin owns the canonical spelling. */
     readonly channelType: string;
     /** Display name of the contributing plugin, for the dashboard's per-row
-     *  "via @omadia/channel-teams" hint. */
+     *  "via @idaria/channel-teams" hint. */
     readonly originPluginId: string;
     /** Returns the keys this plugin can route. Called once per
      *  `/operator/channels` page load — keep it synchronous-fast or memoise

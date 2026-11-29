@@ -1,8 +1,8 @@
 # Example: `@acme/tool-hello`
 
-A minimal omadia **capability plugin** of kind `tool`. It registers two native
+A minimal idaria **capability plugin** of kind `tool`. It registers two native
 tools, `hello_say` and `hello_stats`, and serves a small **Greetings** page
-that works in the browser (behind the omadia session) and as a Microsoft Teams
+that works in the browser (behind the idaria session) and as a Microsoft Teams
 tab (kernel Teams SSO, plugin-api 1.51.0+). Use it as the skeleton for your own
 tools.
 
@@ -30,7 +30,7 @@ npm run build -w examples/tool-plugin
 # → examples/tool-plugin/out/acme-tool-hello-0.1.0.zip
 ```
 
-Upload that ZIP in the omadia admin UI (**Store → Upload**). It needs a host
+Upload that ZIP in the idaria admin UI (**Store → Upload**). It needs a host
 whose plugin-api is 1.78.0 or newer (`compat.core`).
 
 ## Make it yours
@@ -58,7 +58,7 @@ whose plugin-api is 1.78.0 or newer (`compat.core`).
    entry to your own slug (your id without the `@scope/`).
 
 After install, the browser page is at `/p/tool-hello/greetings`. The Teams
-tab needs an active `@omadia/channel-teams` and the operator's grant of the
+tab needs an active `@idaria/channel-teams` and the operator's grant of the
 public path `/p/tool-hello/teams`.
 
 See [`docs/en/02-build-a-capability-plugin.md`](../../docs/en/02-build-a-capability-plugin.md)

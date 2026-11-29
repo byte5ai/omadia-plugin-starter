@@ -6,7 +6,7 @@
  * configured — a check that can never go red is not a check.)
  *
  * Runs against small in-memory fixture ".d.ts" files rather than a real
- * omadia checkout, so it stays fast and network-free; the real packages are
+ * idaria checkout, so it stays fast and network-free; the real packages are
  * only exercised by the scheduled CI workflow.
  */
 import assert from 'node:assert/strict';
@@ -47,7 +47,7 @@ export declare const WIDGET_VERSION: 1;
 `;
 
 /** The stub-shaped counterpart: an ambient module declaration, matching
- *  types/omadia-*.d.ts's own \`declare module '<name>' { ... }\` wrapper. */
+ *  types/idaria-*.d.ts's own \`declare module '<name>' { ... }\` wrapper. */
 function stubFixture(body) {
   return `declare module '@fixture/widgets' {\n${body}\n}\n`;
 }
@@ -200,7 +200,7 @@ export interface Ref {
 });
 
 test('a named re-export (`export { X } from`) is compared by its declaration, not its alias', () => {
-  // @omadia/channel-sdk's barrel re-exports by name. Before the alias was
+  // @idaria/channel-sdk's barrel re-exports by name. Before the alias was
   // resolved, every such symbol printed as its bare name on the real side
   // and read as "changed" against the stub, which buried real drift.
   withTmpDir((dir) => {
@@ -315,13 +315,13 @@ test('collectReferencedSymbols reads example imports and doc backticks (from thi
   // stop matching the file layout: the channel example imports these names.
   const refs = collectReferencedSymbols(
     ['examples', 'docs'],
-    '@omadia/channel-sdk',
+    '@idaria/channel-sdk',
     new Set(),
   );
   assert.equal(refs.has('IncomingTurn'), true, 'named import in examples/channel must be collected');
   const pluginRefs = collectReferencedSymbols(
     ['examples', 'docs'],
-    '@omadia/plugin-api',
+    '@idaria/plugin-api',
     new Set(['PluginContext']),
   );
   assert.equal(pluginRefs.has('PluginContext'), true);
@@ -339,7 +339,7 @@ test('doc-only backtick references are collected on their own (no import path)',
       path.join(docsDir, 'guide.md'),
       'Use `DocOnlySymbol` to do the thing. Also `notARealExport` appears here.',
     );
-    const refs = collectReferencedSymbols([docsDir], '@omadia/plugin-api', new Set(['DocOnlySymbol']));
+    const refs = collectReferencedSymbols([docsDir], '@idaria/plugin-api', new Set(['DocOnlySymbol']));
     assert.equal(refs.has('DocOnlySymbol'), true, 'backticked real export must be collected');
     assert.equal(refs.has('notARealExport'), false, 'non-export backticks must not be collected');
   });

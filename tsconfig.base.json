@@ -16,8 +16,8 @@
     "sourceMap": false,
     "baseUrl": ".",
     "paths": {
-      "@omadia/plugin-api": ["./types/omadia-plugin-api.d.ts"],
-      "@omadia/channel-sdk": ["./types/omadia-channel-sdk.d.ts"]
+      "@idaria/plugin-api": ["./types/idaria-plugin-api.d.ts"],
+      "@idaria/channel-sdk": ["./types/idaria-channel-sdk.d.ts"]
     }
   }
 }

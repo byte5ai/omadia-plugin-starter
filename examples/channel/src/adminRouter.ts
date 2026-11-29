@@ -14,7 +14,7 @@ export interface AdminRouterDeps {
 }
 
 /**
- * Builds the admin Router the Omadia web UI renders in an iframe (the path is
+ * Builds the admin Router the idaria web UI renders in an iframe (the path is
  * declared as `admin_ui_path` in manifest.yaml). It serves a tiny status page
  * at `/index.html` and a JSON probe at `/api/status`.
  */

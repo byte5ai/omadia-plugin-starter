@@ -1,12 +1,12 @@
 name: SDK drift check
 
-# #468 — the ambient stubs in types/omadia-plugin-api.d.ts and
-# types/omadia-channel-sdk.d.ts are hand-maintained stand-ins for
-# @omadia/plugin-api and @omadia/channel-sdk (packages the Omadia host
+# #468 — the ambient stubs in types/idaria-plugin-api.d.ts and
+# types/idaria-channel-sdk.d.ts are hand-maintained stand-ins for
+# @idaria/plugin-api and @idaria/channel-sdk (packages the idaria host
 # injects at runtime and never publishes to npm). The only sync mechanism
 # before this workflow was a human occasionally reading the real source.
 #
-# Runs weekly (byte5ai/omadia releases far more often than that — checking
+# Runs weekly (byte5ai/idaria releases far more often than that — checking
 # on every release would be noisy for a check whose whole premise is "drift
 # is expected, not urgent") and on demand. Drift is reported as a GitHub
 # issue, never as a red run: an out-of-sync stub is not a broken build.
@@ -24,8 +24,8 @@ on:
       - 'scripts/lib/sdk-drift.mjs'
       - 'scripts/lib/sdk-drift.test.mjs'
       - 'scripts/check-sdk-drift.mjs'
-      - 'types/omadia-plugin-api.d.ts'
-      - 'types/omadia-channel-sdk.d.ts'
+      - 'types/idaria-plugin-api.d.ts'
+      - 'types/idaria-channel-sdk.d.ts'
       - '.github/workflows/sdk-drift-check.yml'
 
 permissions:
@@ -45,40 +45,40 @@ jobs:
       - run: node --test scripts/lib/sdk-drift.test.mjs
 
   check-drift:
-    name: compare stubs against byte5ai/omadia
-    # Skip on PRs — this job needs the real omadia checkout + build, which is
+    name: compare stubs against byte5ai/idaria
+    # Skip on PRs — this job needs the real idaria checkout + build, which is
     # the expensive, non-deterministic-timing part; PRs only need the fast
     # unit-tests job above to gate detector changes themselves.
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout omadia-plugin-starter
+      - name: Checkout idaria-plugin-starter
         uses: actions/checkout@v4
         with:
           path: starter
 
-      - name: Checkout byte5ai/omadia
+      - name: Checkout byte5ai/idaria
         uses: actions/checkout@v4
         with:
-          repository: byte5ai/omadia
-          path: omadia
+          repository: byte5ai/idaria
+          path: idaria
           fetch-depth: 1
 
       - uses: actions/setup-node@v4
         with:
           node-version-file: 'starter/.nvmrc'
 
-      - name: Resolve omadia ref
+      - name: Resolve idaria ref
         id: ref
         run: |
-          cd omadia
+          cd idaria
           echo "sha=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Install + build the two SDK packages
         run: |
-          cd omadia/middleware
+          cd idaria/middleware
           npm ci
-          npm run build -w @omadia/plugin-api -w @omadia/channel-sdk
+          npm run build -w @idaria/plugin-api -w @idaria/channel-sdk
 
       - name: Install starter deps
         run: |
@@ -91,7 +91,7 @@ jobs:
         run: |
           set +e
           node scripts/check-sdk-drift.mjs \
-            --omadia-dir "$GITHUB_WORKSPACE/omadia" \
+            --idaria-dir "$GITHUB_WORKSPACE/idaria" \
             --ref "${{ steps.ref.outputs.sha }}" \
             --report drift-report.json
           code=$?

@@ -1,7 +1,7 @@
 schema_version: "1"
 
 # ===========================================================================
-# @acme/channel-webhook — example Omadia channel (inbound JSON webhook).
+# @acme/channel-webhook — example idaria channel (inbound JSON webhook).
 # A channel ROUTES turns: it receives native events, translates them to the
 # core IncomingTurn shape, drives the orchestrator, and renders the answer
 # back. It has NO capabilities/playbook of its own (those are for capability plugins).
@@ -14,8 +14,8 @@ identity:
   name: "Webhook Channel"
   version: "0.1.0"                   # MUST equal package.json "version"
   description:                       # locale map; a bare string is read as English
-    en: "Example Omadia channel: accepts signed inbound JSON webhooks, drives a turn, returns the reply."
-    de: "Beispiel-Channel für Omadia: nimmt signierte JSON-Webhooks an, startet einen Turn und gibt die Antwort zurück."
+    en: "Example idaria channel: accepts signed inbound JSON webhooks, drives a turn, returns the reply."
+    de: "Beispiel-Channel für idaria: nimmt signierte JSON-Webhooks an, startet einen Turn und gibt die Antwort zurück."
   authors:
     - name: "Your Name"
       email: "you@example.com"
@@ -25,7 +25,7 @@ identity:
   categories:
     - "communication"
 
-# Checked against the HOST's @omadia/plugin-api version when the ZIP is
+# Checked against the HOST's @idaria/plugin-api version when the ZIP is
 # uploaded and when it is installed; outside the range the host refuses the
 # package. The third argument of ctx.routes.register (auth/body) exists since
 # plugin-api 1.1.0.
@@ -44,7 +44,7 @@ lifecycle:
 
 setup:
   # `guide` (OPTIONAL) — localized markdown shown on the Hub page and in the
-  # Omadia store. For a channel, walk the operator through creating the bot/app
+  # idaria store. For a channel, walk the operator through creating the bot/app
   # on the provider and wiring the webhook. Keys are locales (`en`, `de`, …).
   guide:
     en: |
@@ -52,7 +52,7 @@ setup:
 
       Replace this with the real steps for your messaging platform. A channel
       guide usually covers: create the bot/app, copy its token, point the
-      webhook at Omadia. For example:
+      webhook at idaria. For example:
 
       1. Create a bot/app in the provider's developer console.
       2. Copy its **signing secret** (or token).
@@ -61,14 +61,14 @@ setup:
          of the raw request body keyed with the signing secret.
       4. Paste the secret into **Webhook signing secret** below and install.
       5. In the install dialog (or later on the plugin's store page), grant the public path
-         `/api/example-channel/webhook`. Until you grant it, omadia does not
+         `/api/example-channel/webhook`. Until you grant it, idaria does not
          serve the webhook.
     de: |
       ## Example-Channel verbinden
 
       Ersetze dies durch die echten Schritte deiner Messaging-Plattform. Eine
       Channel-Anleitung umfasst meist: Bot/App anlegen, Token kopieren, Webhook
-      auf Omadia zeigen lassen. Zum Beispiel:
+      auf idaria zeigen lassen. Zum Beispiel:
 
       1. Bot/App in der Developer-Console des Anbieters anlegen.
       2. **Signing Secret** (oder Token) kopieren.
@@ -77,7 +77,7 @@ setup:
          über den unveränderten Request-Body mit dem Signing Secret als Schlüssel.
       4. Secret unten in **Webhook signing secret** eintragen und installieren.
       5. Im Install-Dialog (oder später auf der Store-Seite des Plugins) den öffentlichen Pfad
-         `/api/example-channel/webhook` freigeben. Ohne Freigabe liefert omadia
+         `/api/example-channel/webhook` freigeben. Ohne Freigabe liefert idaria
          den Webhook nicht aus.
   fields:
     - key: "signing_secret"
@@ -91,7 +91,7 @@ setup:
       required: true
 
 permissions:
-  # Prefixes this plugin asks to serve WITHOUT an omadia session. Each entry
+  # Prefixes this plugin asks to serve WITHOUT an idaria session. Each entry
   # must be at least two segments deep and lie under `/api/plugins/` or under a
   # prefix the plugin registers a router at. The operator grants it after
   # install; ctx.routes.register(prefix, router, { auth: 'custom' }) throws
@@ -109,7 +109,7 @@ permissions:
   filesystem:
     scratch: false
 
-# Generic admin-UI iframe surface rendered by the Omadia web UI. Must match the
+# Generic admin-UI iframe surface rendered by the idaria web UI. Must match the
 # admin Router prefix mounted in src/plugin.ts.
 admin_ui_path: "/api/example-channel/admin/index.html"
 

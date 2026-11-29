@@ -1,19 +1,19 @@
 #!/usr/bin/env node
 /**
- * check-sdk-drift.mjs — #468: has @omadia/plugin-api / @omadia/channel-sdk's
- * exported surface moved since types/omadia-*.d.ts was last synced?
+ * check-sdk-drift.mjs — #468: has @idaria/plugin-api / @idaria/channel-sdk's
+ * exported surface moved since types/idaria-*.d.ts was last synced?
  *
  * Compares exported symbols + printed type signatures (TypeScript compiler
  * API), not byte equality — see scripts/lib/sdk-drift.mjs for the "why".
  *
  * Usage:
- *   node scripts/check-sdk-drift.mjs --omadia-dir <path> [--ref <label>] [--report <path>]
+ *   node scripts/check-sdk-drift.mjs --idaria-dir <path> [--ref <label>] [--report <path>]
  *
- * <path> must be a checkout of byte5ai/omadia with BOTH SDK packages already
+ * <path> must be a checkout of byte5ai/idaria with BOTH SDK packages already
  * built, i.e.:
  *
  *   cd <path>/middleware && npm ci \
- *     && npm run build -w @omadia/plugin-api -w @omadia/channel-sdk
+ *     && npm run build -w @idaria/plugin-api -w @idaria/channel-sdk
  *
  * Exit codes:
  *   0 — no drift found
@@ -40,19 +40,19 @@ const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..
 const PACKAGES = [
   {
     key: 'pluginApi',
-    label: '@omadia/plugin-api',
-    stubPath: path.join(REPO_ROOT, 'types/omadia-plugin-api.d.ts'),
-    ambientModuleName: '@omadia/plugin-api',
+    label: '@idaria/plugin-api',
+    stubPath: path.join(REPO_ROOT, 'types/idaria-plugin-api.d.ts'),
+    ambientModuleName: '@idaria/plugin-api',
     realEntryRel: 'middleware/packages/plugin-api/dist/index.d.ts',
-    buildHint: 'npm run build -w @omadia/plugin-api',
+    buildHint: 'npm run build -w @idaria/plugin-api',
   },
   {
     key: 'channelSdk',
-    label: '@omadia/channel-sdk',
-    stubPath: path.join(REPO_ROOT, 'types/omadia-channel-sdk.d.ts'),
-    ambientModuleName: '@omadia/channel-sdk',
+    label: '@idaria/channel-sdk',
+    stubPath: path.join(REPO_ROOT, 'types/idaria-channel-sdk.d.ts'),
+    ambientModuleName: '@idaria/channel-sdk',
     realEntryRel: 'middleware/packages/harness-channel-sdk/dist/index.d.ts',
-    buildHint: 'npm run build -w @omadia/channel-sdk',
+    buildHint: 'npm run build -w @idaria/channel-sdk',
   },
 ];
 
@@ -60,13 +60,13 @@ function parseArgs(argv) {
   const args = { report: null, ref: 'unknown' };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (a === '--omadia-dir') args.omadiaDir = argv[++i];
+    if (a === '--idaria-dir') args.idariaDir = argv[++i];
     else if (a === '--report') args.report = argv[++i];
     else if (a === '--ref') args.ref = argv[++i];
     else throw new Error(`unknown argument: ${a}`);
   }
-  if (!args.omadiaDir) throw new Error('--omadia-dir is required');
-  args.omadiaDir = path.resolve(args.omadiaDir);
+  if (!args.idariaDir) throw new Error('--idaria-dir is required');
+  args.idariaDir = path.resolve(args.idariaDir);
   return args;
 }
 
@@ -88,11 +88,11 @@ function main() {
   let anyDrift = false;
 
   for (const pkg of PACKAGES) {
-    const realEntry = path.join(args.omadiaDir, pkg.realEntryRel);
+    const realEntry = path.join(args.idariaDir, pkg.realEntryRel);
     if (!existsSync(realEntry)) {
       fail(
         `${realEntry} does not exist. Build ${pkg.label} first ` +
-          `(from <omadia>/middleware: ${pkg.buildHint}).`,
+          `(from <idaria>/middleware: ${pkg.buildHint}).`,
       );
       return;
     }
@@ -130,7 +130,7 @@ function main() {
 
   const report = {
     generatedAt: new Date().toISOString(),
-    omadiaRef: args.ref,
+    idariaRef: args.ref,
     hasDrift: anyDrift,
     packages: results,
   };

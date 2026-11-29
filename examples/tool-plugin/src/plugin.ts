@@ -1,4 +1,4 @@
-import type { PluginContext } from '@omadia/plugin-api';
+import type { PluginContext } from '@idaria/plugin-api';
 
 import { createGreetingsRouter, type GreetingsStats } from './greetingsPage.js';
 import { TEAMS_DATA_SEGMENT, createTeamsTabRouters } from './teamsTab.js';
@@ -84,7 +84,7 @@ export async function activate(ctx: PluginContext): Promise<PluginHandle> {
   // `public_paths` entry if your plugin has no pages.
   const greetingsRouter = createGreetingsRouter(() => ({ ...stats }));
 
-  // 1. Browser: behind the omadia operator session. Spelled out on purpose —
+  // 1. Browser: behind the idaria operator session. Spelled out on purpose —
   //    never flip a data route to 'public'/'custom' to "fix" a 401 in Teams.
   disposers.push(ctx.routes.register(PAGE_MOUNT, greetingsRouter, { auth: 'session' }));
 
