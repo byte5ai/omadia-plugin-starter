@@ -60,12 +60,7 @@ jobs:
       - name: Checkout byte5ai/idaria
         uses: actions/checkout@v4
         with:
-          # rebrand-keep:start
-          # The core repository is still named byte5ai/omadia. GitHub redirects
-          # the old name once it is renamed; the new name does not exist before
-          # that. Switch to byte5ai/idaria after the rename.
-          repository: byte5ai/omadia
-          # rebrand-keep:end
+          repository: byte5ai/idaria
           path: idaria
           fetch-depth: 1
 
